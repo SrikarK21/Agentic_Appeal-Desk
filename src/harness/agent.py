@@ -85,6 +85,8 @@ def run_agent(
 
     tools = registry.tool_definitions(name)
 
+    invalid_output_retries = 0
+
     while True:
         budget.check()
         messages = trim(messages, max_context_tokens)
@@ -141,7 +143,24 @@ def run_agent(
                 agent=name,
                 output_hash=tracer._input_hash(response.content),
             ):
-                result = _validate_output(response.content, output_schema)
+                try:
+                    result = _validate_output(response.content, output_schema)
+                except StructuredOutputValidationError as exc:
+                    if invalid_output_retries >= 1:
+                        raise exc
+                    invalid_output_retries += 1
+                    schema_json = json.dumps(output_schema.model_json_schema(), indent=2)
+                    messages.append(Message(role="assistant", content=response.content))
+                    messages.append(Message(
+                        role="user",
+                        content=(
+                            "Your previous response was invalid. Return ONLY a corrected valid JSON "
+                            f"object matching this exact schema:\n{schema_json}\n"
+                            "Do not include markdown or prose."
+                        ),
+                    ))
+                    budget.step()
+                    continue
 
             _audit(audit_conn, case_id, name, "output_validated",
                    output_summary=mask(response.content)[:200],

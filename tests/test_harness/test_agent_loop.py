@@ -120,7 +120,8 @@ def test_budget_exceeded_on_steps():
 def test_invalid_output_raises():
     """StructuredOutputValidationError when model returns malformed JSON."""
     model = MockModel([
-        ModelResponse(content="not valid json at all", usage=TokenUsage())
+        ModelResponse(content="not valid json at all", usage=TokenUsage()),
+        ModelResponse(content="still not valid json", usage=TokenUsage()),
     ])
     with pytest.raises(StructuredOutputValidationError):
         run_agent(
@@ -132,6 +133,23 @@ def test_invalid_output_raises():
             output_schema=FakeOutput,
             budget=_budget(),
         )
+
+
+def test_invalid_output_retries_then_succeeds():
+    model = MockModel([
+        ModelResponse(content="not valid json", usage=TokenUsage()),
+        ModelResponse(content=json.dumps({"answer": "fixed", "confidence": 0.8}), usage=TokenUsage()),
+    ])
+    result = run_agent(
+        name="test_agent",
+        system_prompt="Return JSON.",
+        inputs=[],
+        registry=_make_registry(),
+        model=model,
+        output_schema=FakeOutput,
+        budget=_budget(),
+    )
+    assert result.answer == "fixed"
 
 
 def test_checkpoint_called_after_tool():

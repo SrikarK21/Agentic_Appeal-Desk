@@ -27,7 +27,7 @@ Determine service_type from context:
 Output ONLY valid JSON. Do not add prose or explanation.
 """
 
-_BUDGET = AgentBudget(max_steps=1, max_tokens=4_000)
+_BUDGET = AgentBudget(max_steps=2, max_tokens=4_000)
 
 
 def run_intake(
