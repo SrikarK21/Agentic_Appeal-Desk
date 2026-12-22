@@ -1,0 +1,11 @@
+.git
+.github
+.vscode
+.venv
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+data/synthea/
+data/policies/
+data/eval/
