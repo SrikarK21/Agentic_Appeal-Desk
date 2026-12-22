@@ -11,6 +11,56 @@ retrieval-augmented generation, and healthcare AI security. No LangChain.
 - [Threat Model](docs/threat_model.md)
 - [Design Decisions](docs/decisions/)
 
+---
+
+## Skills demonstrated
+
+| Area | What this project covers |
+|------|--------------------------|
+| **Agentic AI systems** | Multi-agent pipelines, tool calling, structured output validation, Critic-Drafter feedback loops, prompt injection defence |
+| **RAG / retrieval** | Hybrid keyword + vector search (tsvector + pgvector), Reciprocal Rank Fusion, embedding with Ollama |
+| **LLM API integration** | Ollama (local), Anthropic Messages API — same interface, swappable via config |
+| **Healthcare AI** | FHIR R4 bundle parsing, CMS Medicare LCD criteria extraction, synthetic data (Synthea) |
+| **System design** | Custom agent harness from scratch, budget enforcement, OTel tracing, AES-256-GCM at rest, append-only audit log |
+| **Evaluation** | 60-case eval set with attack cases, baseline vs. multi-agent comparison, red-team eval (prompt injection) |
+| **Framework comparison** | Built same workflow in LangGraph, documented tradeoffs in ADR 0007 |
+| **Security** | Threat model, PII masking, injection-safe tool registry, human gate enforced in code |
+
+---
+
+## Tools & technologies
+
+**Languages & frameworks**
+
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063?logo=pydantic&logoColor=white)
+
+**Data & storage**
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![pgvector](https://img.shields.io/badge/pgvector-vector%20search-4169E1)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+
+**AI & ML**
+
+![Ollama](https://img.shields.io/badge/Ollama-local%20LLM-black)
+![Anthropic](https://img.shields.io/badge/Anthropic-Claude%20API-191919?logo=anthropic&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-comparison-1C3C3C)
+
+**Observability & CI**
+
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-tracing-425CC7)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=github-actions&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-89%20tests-0A9EDC?logo=pytest&logoColor=white)
+
+**Data sources**
+
+- [Synthea](https://synthea.mitre.org/) — synthetic FHIR R4 patient records
+- [CMS Medicare Coverage Database](https://www.cms.gov/medicare-coverage-database/) — LCD L34220 (Lumbar MRI), LCD L33718 (CPAP/PAP)
+
+---
+
 ## How it works
 
 ```
@@ -41,7 +91,7 @@ Denial Letter + Patient Record (Synthea FHIR)
 
 ```bash
 # 1. Clone and configure
-git clone <repo-url> && cd appeal-desk
+git clone https://github.com/SrikarK21/Agentic_Appeal-Desk.git && cd Agentic_Appeal-Desk
 cp .env.example .env
 # Edit .env: set POSTGRES_PASSWORD and generate a real ENCRYPTION_KEY:
 #   python -c "import secrets; print(secrets.token_hex(32))"
@@ -96,7 +146,3 @@ python scripts/run_eval_phase5.py --model claude-haiku-4-5-20251001
 - **Public policies only** (CMS Medicare Coverage Database NCDs/LCDs).
 - **Generated denial letters** — not from real cases.
 - Nothing from any employer or client.
-
-## Stack
-
-Python 3.11 · FastAPI · Pydantic · Postgres + pgvector · Docker Compose · OpenTelemetry · Ollama · Anthropic API (optional)

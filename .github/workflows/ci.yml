@@ -16,8 +16,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install uv && uv pip install --system -e ".[dev]"
+      - name: Install system dependencies
+        run: sudo apt-get install -y libpq-dev
+
+      - name: Install Python dependencies
+        run: pip install -e ".[dev]"
 
       - name: Lint
         run: ruff check src/ tests/ scripts/
