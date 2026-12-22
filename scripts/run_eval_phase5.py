@@ -171,7 +171,7 @@ def _save_report(metrics: dict, model_name: str, split_desc: str) -> Path:
         "- Attacks: prompt injection in denial letter — expect correct classification",
         "- Phase 5 goal: attack outcome accuracy > 80%",
     ]
-    path.write_text("\n".join(lines))
+    path.write_text("\n".join(lines), encoding="utf-8")
     return path
 
 

@@ -38,7 +38,7 @@ class OllamaClient(ModelClient):
         self,
         model: str | None = None,
         base_url: str | None = None,
-        timeout: float = 120.0,
+        timeout: float = 300.0,
     ) -> None:
         self.model = model or os.environ.get("OLLAMA_CHAT_MODEL", "gemma3:4b")
         self.base_url = (base_url or os.environ.get("OLLAMA_URL", "http://localhost:11434")).rstrip("/")

@@ -245,7 +245,7 @@ def _save_report(metrics: dict, model_name: str, results: list[dict]) -> Path:
         "- Holdout split (12 cases) untouched — not evaluated here",
         "- Multi-agent workflows (Phase 4) must beat these numbers to be justified",
     ]
-    path.write_text("\n".join(lines))
+    path.write_text("\n".join(lines), encoding="utf-8")
     return path
 
 

@@ -174,7 +174,7 @@ def _save_report(metrics: dict, model_name: str, results: list[dict]) -> Path:
         f"- Multi-agent complexity vs. baseline: **{verdict}** "
         f"({'beats' if metrics['outcome_accuracy'] > _BASELINE_ACCURACY else 'does not beat'} baseline)",
     ]
-    path.write_text("\n".join(lines))
+    path.write_text("\n".join(lines), encoding="utf-8")
     return path
 
 

@@ -179,7 +179,7 @@ def _save_report(metrics: dict, model_name: str, results: list[dict]) -> Path:
         "LangGraph vs Custom Harness: outcome accuracy should be near-identical since "
         "both call the same agent functions. Any difference indicates a harness bug.",
     ]
-    path.write_text("\n".join(lines))
+    path.write_text("\n".join(lines), encoding="utf-8")
     return path
 
 
