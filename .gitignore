@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+dist/
+*.egg-info/
+
+# Generated data — reproduced by make load-data
+data/synthea/
+data/policies/
+data/eval/
+CLAUDE.md
