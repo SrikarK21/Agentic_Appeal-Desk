@@ -1,7 +1,7 @@
 # Phase 4 Multi-Agent Eval Results
 
-**Date:** 2026-12-22  
-**Model:** gemma3:4b  
+**Date:** 2026-12-23  
+**Model:** gemma4:latest  
 **Split:** train (1 cases)  
 
 ## Summary
